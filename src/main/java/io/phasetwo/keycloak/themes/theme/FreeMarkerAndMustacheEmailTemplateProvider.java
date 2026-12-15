@@ -15,6 +15,7 @@ import org.keycloak.email.EmailException;
 import org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider;
 import org.keycloak.email.freemarker.beans.ProfileBean;
 import org.keycloak.forms.login.freemarker.model.UrlBean;
+import org.keycloak.models.Constants;
 import org.keycloak.models.KeycloakSession;
 import org.keycloak.models.KeycloakUriInfo;
 import org.keycloak.models.RealmModel;
@@ -54,6 +55,10 @@ public class FreeMarkerAndMustacheEmailTemplateProvider extends FreeMarkerEmailT
       } catch (Exception e) {
         log.warn("Error running attributes builder", e);
       }
+
+      // Keycloak computes the subject but does not hand it to the templates; expose it so
+      // layouts can render it as the email's title.
+      attr.put("subject", formatSubject(theme, subjectKey, subjAttr, attr));
 
       if (MustacheProvider.isMustacheTheme(theme)
           && MustacheProvider.hasMustacheTemplates(theme, template)) {
@@ -128,6 +133,22 @@ public class FreeMarkerAndMustacheEmailTemplateProvider extends FreeMarkerEmailT
     } catch (Exception e) {
       throw new EmailException("Failed to template email", e);
     }
+  }
+
+  /** Formats the subject exactly as {@link FreeMarkerEmailTemplateProvider} does. */
+  private String formatSubject(
+      Theme theme, String subjectKey, List<Object> subjectAttributes, Map<String, Object> attributes)
+      throws IOException {
+    Locale locale =
+        session
+            .getContext()
+            .resolveLocale(
+                user,
+                Boolean.parseBoolean(
+                    String.valueOf(attributes.get(Constants.IGNORE_ACCEPT_LANGUAGE_HEADER))));
+    Properties messages = theme.getEnhancedMessages(realm, locale);
+    return new MessageFormat(messages.getProperty(subjectKey, subjectKey), locale)
+        .format(subjectAttributes.toArray());
   }
 
   private void runAttributesBuilder(

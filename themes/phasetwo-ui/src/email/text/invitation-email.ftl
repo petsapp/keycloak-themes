@@ -1,2 +1,5 @@
 <#ftl output_format="plainText">
-  ${msg("invitationEmailBody", email, realmName, orgName, inviterName, link)}
+<#import "template.ftl" as layout>
+<@layout.emailLayout>
+${msg("invitationEmailBody", email, realmName, orgName, inviterName, link)}
+</@layout.emailLayout>

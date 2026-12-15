@@ -7,8 +7,16 @@
   Branding variables are read from realm attributes via the `branding` map,
   populated by DefaultAttributesBuilderProvider from the following realm attributes:
     _providerConfig.assets.logo.base64  → branding.logoLight  (data URI; also drives CID attachment)
-    _providerConfig.assets.email.footer.line1 → branding.footerLine1
-    _providerConfig.assets.email.footer.line2 → branding.footerLine2
+    _providerConfig.assets.email.footer.line1 → branding.footerLine1  (default: realm name)
+    _providerConfig.assets.email.footer.line2 → branding.footerLine2  (default: © <year> <realm name>)
+
+  The email's subject is rendered as its title under the logo, followed by a divider. The
+  `subject` attribute is set by FreeMarkerAndMustacheEmailTemplateProvider; the title is
+  skipped when it is absent.
+
+  The footer sits below the card: those two lines, then the legal links. Their text and
+  URLs are the emailFooter* message keys, so a realm can replace them through realm
+  localization texts.
 
   Colors come from branding.theme, the shared brand tokens under
   _providerConfig.assets.theme.v2.* resolved by LoginThemeCss -- the same code the login
@@ -49,7 +57,7 @@
 ><table align="center" width="600" style="border-spacing:0;width:600px;" role="presentation"><tr><td><![endif]
 -->
             <table align="center" width="100%" role="presentation" cellspacing="0" cellpadding="0" border="0"
-              style="max-width:576px;background-color:${(branding.theme.background)!'#ffffff'};border-radius:${(branding.theme.radius)!'0.65rem'};color:${(branding.theme.foreground)!'#1a1a1a'};margin:0 auto;margin-bottom:64px;padding:48px 0 16px;width:100%;box-shadow:0 0 #0000,0 0 #0000,0 1px 3px 0 rgb(0 0 0/0.1),0 1px 2px -1px rgb(0 0 0/0.1);"
+              style="max-width:576px;background-color:${(branding.theme.background)!'#ffffff'};border-radius:${(branding.theme.radius)!'0.65rem'};color:${(branding.theme.foreground)!'#1a1a1a'};margin:0 auto;margin-bottom:24px;padding:48px 0 16px;width:100%;box-shadow:0 0 #0000,0 0 #0000,0 1px 3px 0 rgb(0 0 0/0.1),0 1px 2px -1px rgb(0 0 0/0.1);"
               id="emailContainer">
               <tbody>
                 <tr style="width:100%">
@@ -59,23 +67,46 @@
                         <tr>
                           <td style="color:${(branding.theme.foreground)!'#1a1a1a'};">
                             <img alt="Logo" src="cid:logoLight" style="border:none;display:block;outline:none;text-decoration:none;max-width:160px;max-height:60px;width:auto;height:auto;margin:0 auto;margin-bottom:24px;">
+                            <#if subject?has_content>
+                              <h1 style="margin:0;font-size:20px;font-weight:700;line-height:1.3;text-align:center;color:${(branding.theme.foreground)!'#1a1a1a'};">${subject}</h1>
+                              <table width="100%" role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:24px 0 8px;">
+                                <tbody>
+                                  <tr>
+                                    <td style="border-top:1px solid ${(branding.theme.border)!'#e8e8e8'};font-size:0;line-height:0;">&nbsp;</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </#if>
                             <#nested>
-                              <p style="font-size:13px;line-height:22px;margin:16px 0;text-align:center;opacity:0.7;padding-top:24px;margin-top:24px;border-top:solid 1px ${(branding.theme.border)!'#e8e8e8'};color:${(branding.theme.foreground)!'#1a1a1a'};">
-                                <#if branding.footerLine1?has_content>
-                                  ${branding.footerLine1}
-                                <#else>
-                                  ${realmName!realm.displayName!realm.name}
-                                </#if>
-                                <#if branding.footerLine2?has_content>
-                                  <br />${branding.footerLine2}
-                                </#if>
-                                <br />
-                                Powered by <a href="https://phasetwo.io" style="color:#171717;text-decoration:underline;" target="_blank">Phase Two</a>
-                              </p>
                           </td>
                         </tr>
                       </tbody>
                     </table>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <#assign footerText=(branding.theme.mutedForeground)!'#666666'>
+            <#assign footerLink=(branding.theme.primary)!'#2d6aef'>
+            <table align="center" width="100%" role="presentation" cellspacing="0" cellpadding="0" border="0" style="max-width:576px;margin:0 auto;margin-bottom:64px;width:100%;">
+              <tbody>
+                <tr>
+                  <td style="padding:0 0 24px;">
+                    <p style="font-size:11px;line-height:1.3;margin:0;margin-bottom:5px;color:${footerText};">
+                      ${branding.footerLine1!(realmName!realm.displayName!realm.name)}
+                    </p>
+                    <p style="font-size:11px;line-height:1.3;margin:0;margin-bottom:5px;color:${footerText};">
+                      <#if branding.footerLine2?has_content>
+                        ${branding.footerLine2}
+                      <#else>
+                        &copy; ${.now?string('yyyy')} ${realmName!realm.displayName!realm.name}
+                      </#if>
+                    </p>
+                    <p style="font-size:11px;line-height:1.3;margin:0;color:${footerText};">
+                      <a href="${msg("emailFooterTermsUrl")}" style="color:${footerLink};text-decoration:none;" target="_blank">${msg("emailFooterTermsLinkText")}</a>
+                      <span style="padding:0 6px;color:${footerText};">&middot;</span>
+                      <a href="${msg("emailFooterPrivacyUrl")}" style="color:${footerLink};text-decoration:none;" target="_blank">${msg("emailFooterPrivacyLinkText")}</a>
+                    </p>
                   </td>
                 </tr>
               </tbody>
