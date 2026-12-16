@@ -6,7 +6,8 @@
 
   Branding variables are read from realm attributes via the `branding` map,
   populated by DefaultAttributesBuilderProvider from the following realm attributes:
-    _providerConfig.assets.logo.base64  → branding.logoLight  (data URI; also drives CID attachment)
+    _providerConfig.assets.logo.base64  → branding.logoLight  (data URI; also drives CID attachment;
+                                          unset, the sender attaches the bundled PetsApp default logo)
     _providerConfig.assets.email.footer.line1 → branding.footerLine1  (default: realm name)
     _providerConfig.assets.email.footer.line2 → branding.footerLine2  (default: © <year> <realm name>)
 

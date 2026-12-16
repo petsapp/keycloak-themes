@@ -80,7 +80,7 @@ public class DefaultMessageBuilderProviderTest {
   }
 
   @Test
-  void updateMessage_withNoRealmLogo_fallsBackToDefaultPhaseTwoLogo() throws Exception {
+  void updateMessage_withNoRealmLogo_fallsBackToBundledPngLogo() throws Exception {
     when(realm.getAttribute(DefaultMessageBuilderProvider.LOGO_BASE64_ATTRIBUTE)).thenReturn(null);
     when(realm.getName()).thenReturn("test-realm");
 
@@ -98,7 +98,7 @@ public class DefaultMessageBuilderProviderTest {
 
     MimeBodyPart logoPart = (MimeBodyPart) related.getBodyPart(1);
     assertThat(logoPart.getHeader("Content-ID")[0], is("<logoLight>"));
-    assertThat(logoPart.getContentType(), containsString("image/svg+xml"));
+    assertThat(logoPart.getContentType(), containsString("image/png"));
   }
 
   @Test

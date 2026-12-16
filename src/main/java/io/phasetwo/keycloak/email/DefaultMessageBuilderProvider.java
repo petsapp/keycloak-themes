@@ -21,8 +21,12 @@ public class DefaultMessageBuilderProvider implements MessageBuilderProvider {
 
   static final String LOGO_BASE64_ATTRIBUTE = "_providerConfig.assets.logo.base64";
 
-  private static final String DEFAULT_LOGO_RESOURCE = "email/phasetwo-logo.svg";
-  private static final String DEFAULT_LOGO_MIME = "image/svg+xml";
+  // PetsApp logo, used when the realm sets no _providerConfig.assets.logo.base64.
+  // Baked in rather than set per realm: the realm attribute makes every realm
+  // update body exceed the 8 KB limit of the AWS WAF in front of Keycloak.
+  // PNG, not SVG: Gmail and Outlook don't render inline SVG.
+  private static final String DEFAULT_LOGO_RESOURCE = "email/default-logo.png";
+  private static final String DEFAULT_LOGO_MIME = "image/png";
 
   protected final KeycloakSession session;
 
