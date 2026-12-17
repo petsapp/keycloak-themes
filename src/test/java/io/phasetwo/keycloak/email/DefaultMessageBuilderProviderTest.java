@@ -4,6 +4,8 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.mockito.Mockito.*;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.mail.Part;
 import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
@@ -119,5 +121,26 @@ public class DefaultMessageBuilderProviderTest {
     Object content = message.getContent();
     assertThat(content, instanceOf(MimeMultipart.class));
     assertThat(((MimeMultipart) content).getContentType(), containsString("alternative"));
+  }
+
+  @Test
+  void updateMessage_disablesSendGridTracking() throws Exception {
+    when(realm.getAttribute(DefaultMessageBuilderProvider.LOGO_BASE64_ATTRIBUTE)).thenReturn(null);
+    when(realm.getName()).thenReturn("test-realm");
+
+    MimeMultipart alternative = buildAlternative();
+    MimeMessage message = new MimeMessage(mailSession);
+    message.setContent(alternative);
+    message.saveChanges();
+
+    new DefaultMessageBuilderProvider(kcSession).updateMessage(message, alternative);
+
+    // SendGrid only honours filter names it recognises and enable == 0 to switch them off.
+    String[] header = message.getHeader("X-SMTPAPI");
+    assertThat(header, arrayWithSize(1));
+    JsonNode filters = new ObjectMapper().readTree(header[0]).get("filters");
+    for (String filter : new String[] {"subscriptiontrack", "clicktrack", "opentrack"}) {
+      assertThat(filter, filters.path(filter).path("settings").path("enable").asInt(-1), is(0));
+    }
   }
 }

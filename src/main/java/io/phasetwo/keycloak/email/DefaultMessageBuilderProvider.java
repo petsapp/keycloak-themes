@@ -28,6 +28,20 @@ public class DefaultMessageBuilderProvider implements MessageBuilderProvider {
   private static final String DEFAULT_LOGO_RESOURCE = "email/default-logo.png";
   private static final String DEFAULT_LOGO_MIME = "image/png";
 
+  // SendGrid per-message settings (SMTP API). Keycloak mail is transactional: no
+  // unsubscribe footer or List-Unsubscribe header (an unsubscribe would put the
+  // address on the account's global suppression list and silently drop later
+  // password resets), no click tracking (it rewrites action-token links through
+  // SendGrid's redirector), no open-tracking pixel. Overrides the account-wide
+  // Tracking settings, so the SendGrid account can keep them on for other mail.
+  // Other SMTP relays ignore the header.
+  static final String SENDGRID_SMTPAPI_HEADER = "X-SMTPAPI";
+  static final String SENDGRID_SMTPAPI_NO_TRACKING =
+      "{\"filters\":{"
+          + "\"subscriptiontrack\":{\"settings\":{\"enable\":0}},"
+          + "\"clicktrack\":{\"settings\":{\"enable\":0}},"
+          + "\"opentrack\":{\"settings\":{\"enable\":0}}}}";
+
   protected final KeycloakSession session;
 
   public DefaultMessageBuilderProvider(KeycloakSession session) {
@@ -36,6 +50,12 @@ public class DefaultMessageBuilderProvider implements MessageBuilderProvider {
 
   @Override
   public void updateMessage(Message message, Multipart multipart) throws EmailException {
+    try {
+      message.setHeader(SENDGRID_SMTPAPI_HEADER, SENDGRID_SMTPAPI_NO_TRACKING);
+    } catch (MessagingException e) {
+      log.warn("Error setting SendGrid tracking header", e);
+    }
+
     String dataUri = session.getContext().getRealm().getAttribute(LOGO_BASE64_ATTRIBUTE);
 
     if (Strings.isNullOrEmpty(dataUri)) {
