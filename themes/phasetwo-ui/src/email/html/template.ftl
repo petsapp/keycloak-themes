@@ -33,6 +33,11 @@
 
   Each lookup is parenthesised -- (branding.theme.primary)!'#171717' -- so a realm with
   no tokens at all does not error on the missing intermediate map.
+
+  Inline styles stick to CSS that Gmail's sanitizer parses: rgba(r,g,b,a) and 6-digit
+  hex only, no space-separated rgb(0 0 0/0.1) or #rrggbbaa. Gmail drops the whole style
+  attribute when one value fails to parse, which removed the card background, radius,
+  padding and shadow at once.
   -->
   <#assign branding=branding!{}>
     <#macro emailLayout>
@@ -58,7 +63,7 @@
 ><table align="center" width="600" style="border-spacing:0;width:600px;" role="presentation"><tr><td><![endif]
 -->
             <table align="center" width="100%" role="presentation" cellspacing="0" cellpadding="0" border="0"
-              style="max-width:576px;background-color:${(branding.theme.background)!'#ffffff'};border-radius:${(branding.theme.radius)!'0.65rem'};color:${(branding.theme.foreground)!'#1a1a1a'};margin:0 auto;margin-bottom:24px;padding:48px 0 16px;width:100%;box-shadow:0 0 #0000,0 0 #0000,0 1px 3px 0 rgb(0 0 0/0.1),0 1px 2px -1px rgb(0 0 0/0.1);"
+              style="max-width:576px;background-color:${(branding.theme.background)!'#ffffff'};border-radius:${(branding.theme.radius)!'0.65rem'};color:${(branding.theme.foreground)!'#1a1a1a'};margin:0 auto;margin-bottom:24px;padding:48px 0 16px;width:100%;box-shadow:0 1px 3px 0 rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);"
               id="emailContainer">
               <tbody>
                 <tr style="width:100%">
