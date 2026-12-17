@@ -5,6 +5,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { keycloakify } from "keycloakify/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
@@ -74,7 +75,40 @@ export default defineConfig({
         <@addToXKeycloakifyMessagesIfMessageKey str="home-idp-discovery-identity-provider-login-label" />
         <@addToXKeycloakifyMessagesIfMessageKey str="validationSuccessTitle" />
         <@addToXKeycloakifyMessagesIfMessageKey str="validationCloseWindow" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappAccountDetailsTitle" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappAccountDetailsInstruction" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappPostcode" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappPhoneNumber" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappPhoneNumberCountryCode" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappPostcodeRequired" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappPhoneNumberRequired" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappInvalidPhoneNumber" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappPhoneNumberNotMobile" />
+        <@addToXKeycloakifyMessagesIfMessageKey str="petsappAccountServiceUnavailable" />
       `,
+      // Keycloakify can only copy withCustomTranslations into the theme's
+      // messages_*.properties when the argument is a static literal; the `en`
+      // const in src/login/i18n.ts defeats that, so messages Keycloak must
+      // resolve itself (e.g. field/global errors from the petsapp-account-details
+      // required action) live in src/login/messages/messages_<lang>.properties
+      // and are appended to the generated bundles here (in Java properties the
+      // last duplicate key wins). Runs with cwd = the generated resources dir.
+      postBuild: async (buildContext) => {
+        const messagesSrcDirPath = path.resolve(dirname, "src/login/messages");
+        for (const basename of fs.readdirSync(messagesSrcDirPath)) {
+          if (!/^messages_[^.]+\.properties$/.test(basename)) continue;
+          const source = fs.readFileSync(
+            path.join(messagesSrcDirPath, basename),
+            "utf8",
+          );
+          for (const themeName of buildContext.themeNames) {
+            fs.appendFileSync(
+              path.join("theme", themeName, "login", "messages", basename),
+              `\n${source}`,
+            );
+          }
+        }
+      },
       keycloakifyBuildDirPath: path.resolve(
         dirname,
         "../../target/phasetwo-ui",

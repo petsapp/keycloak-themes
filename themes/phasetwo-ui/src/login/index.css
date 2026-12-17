@@ -267,6 +267,21 @@
     > input[data-slot="input-group-control"] {
     padding-inline-end: 2.75rem;
   }
+
+  /*
+   * termsText is realm-supplied HTML, so its links get no utility classes and
+   * Tailwind's preflight leaves them looking like body text.
+   */
+  #kc-terms-text a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #kc-terms-text a:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 @layer base {

@@ -56,15 +56,18 @@
 # login/components/UserProfileFormFields/SelectTag.tsx
 # login/pages/delete-account-confirm/Page.tsx
 # login/pages/delete-credential/Page.tsx
+# login/pages/login/Form.tsx
 # login/pages/login-config-totp/Page.tsx
 # login/pages/login-idp-link-confirm-override/Page.tsx
 # login/pages/login-idp-link-email/Page.tsx
 # login/pages/login-oauth-grant/Page.tsx
 # login/pages/login-page-expired/Page.tsx
+# login/pages/login-username/Page.tsx
 # login/pages/login-verify-email/Page.tsx
 # login/pages/logout-confirm/Page.tsx
 # login/pages/webauthn-authenticate/Page.tsx
 # shared/@patternfly/react-core/index.tsx
+# shared/keycloak-ui-shared/context/KeycloakContext.tsx
 # shared/keycloak-ui-shared/controls/table/KeycloakDataTable.tsx
 # shared/keycloak-ui-shared/controls/table/PaginatingTableToolbar.tsx
 # === Owned files end =====
@@ -767,7 +770,6 @@
 /shared/keycloak-ui-shared/context/environment.ts
 /shared/keycloak-ui-shared/context/ErrorPage.tsx
 /shared/keycloak-ui-shared/context/HelpContext.tsx
-/shared/keycloak-ui-shared/context/KeycloakContext.tsx
 /shared/keycloak-ui-shared/continue-cancel/ContinueCancelModal.tsx
 /shared/keycloak-ui-shared/controls/FileUploadControl.tsx
 /shared/keycloak-ui-shared/controls/FormErrorText.tsx
@@ -969,7 +971,6 @@
 /login/pages/link-idp-action/index.ts
 /login/pages/link-idp-action/Page.stories.tsx
 /login/pages/link-idp-action/Page.tsx
-/login/pages/login/Form.tsx
 /login/pages/login/index.ts
 /login/pages/login/Info.tsx
 /login/pages/login/Page.stories.tsx
@@ -1024,7 +1025,6 @@
 /login/pages/login-update-profile/Page.tsx
 /login/pages/login-username/index.ts
 /login/pages/login-username/Page.stories.tsx
-/login/pages/login-username/Page.tsx
 /login/pages/login-verify-email/index.ts
 /login/pages/login-verify-email/Page.stories.tsx
 /login/pages/login-x509-info/index.ts

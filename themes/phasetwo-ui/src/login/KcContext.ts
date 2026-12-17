@@ -91,6 +91,16 @@ export type KcContextExtensionPerPage = {
             registrationAllowed: boolean;
         };
     };
+    "petsapp-account-details.ftl": {
+        // Set by the petsapp-account-details required action to prefill the
+        // form after a failed submit; typed optional so a missing map can't
+        // crash the page.
+        accountDetails?: {
+            postcode?: string;
+            phoneNumber?: string;
+            phoneNumberCountryCode?: string;
+        };
+    };
 };
 
 export type KcContext = ExtendKcContext<KcContextExtension, KcContextExtensionPerPage>;

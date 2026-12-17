@@ -8,61 +8,90 @@
 import { i18nBuilder } from "@keycloakify/login-ui/i18n";
 import type { ThemeName } from "../kc.gen";
 
+const en = {
+  welcomeMessage: "Everything your practice needs, one login away.",
+  loginAccountTitle: "Login to your account",
+  registerTitle: "Register a new account",
+  email: "Email",
+  enterCredentials: "Enter your credentials below to login",
+  noAccount: "Don't have an account?",
+  doRegister: "Sign up",
+  "organization.selectTitle": "Choose Your Organization",
+  "organization.pickPlaceholder": "Pick an organization to continue",
+  "identity-provider-login-last-used": "Last used",
+  attemptedUsernameLoggingInAs: "Logging in as",
+  // Magic Link
+  magicLinkConfirmation: "Check your email, and click on the link to log in!",
+  doResend: "Resend",
+  magicLinkContinuationConfirmation:
+    "Check your email, and click on the link to log in! Please do not close this tab.",
+  magicLinkSuccessfulLoginTitle: "Authentication session confirmed",
+  magicLinkSuccessfulLoginBody: "Please return to login page tab.",
+  magicLinkFailLoginTitle: "Authentication session expired",
+  magicLinkFailLoginBody: "Please close this tab and restart the login flow.",
+  loginPage: "Login page",
+  otpFormTitle: "Enter access code",
+  viewEmailTitle: "Check your email",
+  // Verify email (polled via the petsapp-verify-email realm resource)
+  emailVerifyWaiting: "Waiting for you to confirm your email…",
+  emailVerifyContinuing: "Email confirmed. Signing you in…",
+  // Org extensions
+  invitationTitle: "Join an Organization",
+  invitationBody:
+    "You have been invited to join the following organization(s). Uncheck those you wish to decline.",
+  selectOrgTitle: "Select an Organization.",
+  selectOrgHeader: "Select an Organization.",
+  selectOrganization: "Select an Organization",
+  noOrganizationError:
+    "You are not part of any organization, Contact an Administrator.",
+  invalidOrganizationError: "Invalid Organization.",
+  incompatibleFlow:
+    "Authenticator needs an organization associated with the IDP.",
+  emailDomainMissing: "Could not extract user email domain.",
+  validDomainNotFound: "Valid identity email domain not found.",
+  selectIdpTitle: "Find your SSO provider",
+  selectIdpHeader: "Find your SSO provider",
+  doSelectIdp: "SSO provider alias",
+  "home-idp-discovery-identity-provider-login-label": "Find your SSO provider",
+  validationSuccessTitle: "Successful Identity Provider Validation!",
+  validationCloseWindow:
+    "You may now close this window and return to the application.",
+  // PetsApp account details (petsapp-account-details required action).
+  // Keycloak resolves these server-side too (field/global errors), so keep
+  // them in sync with src/login/messages/messages_en.properties.
+  petsappAccountDetailsTitle: "Your details",
+  petsappAccountDetailsInstruction:
+    "We need a couple of details to set up your PetsApp account.",
+  petsappPostcode: "Postcode",
+  petsappPhoneNumber: "Mobile number",
+  petsappPhoneNumberCountryCode: "Country",
+  petsappPostcodeRequired: "Please enter your postcode.",
+  petsappPhoneNumberRequired: "Please enter your mobile number.",
+  petsappInvalidPhoneNumber: "This phone number isn't valid.",
+  petsappPhoneNumberNotMobile: "Please enter a mobile number.",
+  petsappAccountServiceUnavailable:
+    "We couldn't set up your account right now. Please try again.",
+} as const;
+
 /** @see: https://docs.keycloakify.dev/features/i18n */
 const { I18nProvider, useI18n } = i18nBuilder
   .withThemeName<ThemeName>()
   .withCustomTranslations({
-    en: {
-      welcomeMessage: "Everything your practice needs, one login away.",
-      loginAccountTitle: "Login to your account",
-      registerTitle: "Register a new account",
-      email: "Email",
-      enterCredentials: "Enter your credentials below to login",
-      noAccount: "Don't have an account?",
-      doRegister: "Sign up",
-      "organization.selectTitle": "Choose Your Organization",
-      "organization.pickPlaceholder": "Pick an organization to continue",
-      "identity-provider-login-last-used": "Last used",
-      attemptedUsernameLoggingInAs: "Logging in as",
-      // Magic Link
-      magicLinkConfirmation:
-        "Check your email, and click on the link to log in!",
-      doResend: "Resend",
-      magicLinkContinuationConfirmation:
-        "Check your email, and click on the link to log in! Please do not close this tab.",
-      magicLinkSuccessfulLoginTitle: "Authentication session confirmed",
-      magicLinkSuccessfulLoginBody: "Please return to login page tab.",
-      magicLinkFailLoginTitle: "Authentication session expired",
-      magicLinkFailLoginBody:
-        "Please close this tab and restart the login flow.",
-      loginPage: "Login page",
-      otpFormTitle: "Enter access code",
-      viewEmailTitle: "Check your email",
-      // Verify email (polled via the petsapp-verify-email realm resource)
-      emailVerifyWaiting: "Waiting for you to confirm your email…",
-      emailVerifyContinuing: "Email confirmed. Signing you in…",
-      // Org extensions
-      invitationTitle: "Join an Organization",
-      invitationBody:
-        "You have been invited to join the following organization(s). Uncheck those you wish to decline.",
-      selectOrgTitle: "Select an Organization.",
-      selectOrgHeader: "Select an Organization.",
-      selectOrganization: "Select an Organization",
-      noOrganizationError:
-        "You are not part of any organization, Contact an Administrator.",
-      invalidOrganizationError: "Invalid Organization.",
-      incompatibleFlow:
-        "Authenticator needs an organization associated with the IDP.",
-      emailDomainMissing: "Could not extract user email domain.",
-      validDomainNotFound: "Valid identity email domain not found.",
-      selectIdpTitle: "Find your SSO provider",
-      selectIdpHeader: "Find your SSO provider",
-      doSelectIdp: "SSO provider alias",
-      "home-idp-discovery-identity-provider-login-label":
-        "Find your SSO provider",
-      validationSuccessTitle: "Successful Identity Provider Validation!",
-      validationCloseWindow:
-        "You may now close this window and return to the application.",
+    en,
+    de: {
+      ...en,
+      welcomeMessage:
+        "Alles, was Ihre Praxis braucht, nur eine Anmeldung entfernt.",
+      emailVerifyWaiting: "Warten auf die Bestätigung Ihrer E-Mail-Adresse…",
+      emailVerifyContinuing: "E-Mail bestätigt. Sie werden angemeldet…",
+    },
+    es: {
+      ...en,
+      welcomeMessage:
+        "Todo lo que su clínica necesita, a un solo inicio de sesión.",
+      emailVerifyWaiting:
+        "Esperando a que confirme su correo electrónico…",
+      emailVerifyContinuing: "Correo confirmado. Iniciando sesión…",
     },
   })
   .build();
